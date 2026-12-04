@@ -13,27 +13,6 @@
         margin: 20px auto;
         width: 100%;
       }
-      .basenamering {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-        padding: 5px 14px;
-        border: 1px solid rgba(128, 128, 128, 0.35);
-        border-radius: 4px;
-        font-family: monospace;
-        font-size: 0.9rem;
-        letter-spacing: 0.05em;
-      }
-      .basenamering a {
-        text-decoration: none;
-        font-weight: bold;
-        transition: transform 0.15s ease, opacity 0.15s ease;
-      }
-      .basenamering a:hover {
-        opacity: 0.75;
-        transform: scale(1.1);
-      }
       .button-row {
         display: flex;
         flex-wrap: wrap;
@@ -62,6 +41,9 @@
         height: 31px;
         image-rendering: pixelated;
         margin: 0 !important;
+        overflow: hidden;
+        font-size: 0;
+        color: transparent;
       }
       .button-row .emoji-badge {
         display: inline-flex;
@@ -77,10 +59,6 @@
         margin: 0 !important;
         box-sizing: border-box;
       }
-      #tism-webring {
-        margin-top: 6px;
-        text-align: center;
-      }
     `;
     document.head.appendChild(style);
 
@@ -88,11 +66,6 @@
     const wall = document.createElement("div");
     wall.className = "button-wall";
     wall.innerHTML = `
-      <div class="basenamering">
-        <a href="https://webring.julimiro.eu/api/previous/electronenclave.com" title="Previous site in Basename Webring">&lt;</a>
-        <a href="https://webring.julimiro.eu/" target="_blank" rel="noopener">BASENAMERING</a>
-        <a href="https://webring.julimiro.eu/api/next/electronenclave.com" title="Next site in Basename Webring">&gt;</a>
-      </div>
       <div class="button-row">
         <a href="https://wah.moe/" target="_blank" rel="noopener" title="wah.moe">
           <img src="https://wah.moe/images/buttons/wah.png" alt="wah.moe">
@@ -125,18 +98,9 @@
       </div>
     `;
     siteFooter.appendChild(wall);
-
-    // Create and append the automated Tism-Webring widget container and script
-    const tismRingWrap = document.createElement("div");
-    tismRingWrap.id = "tism-webring";
-
-    const tismRingScript = document.createElement("script");
-    tismRingScript.src = "https://minxie.likesyou.org/js/ring-widget.js";
-    tismRingScript.setAttribute("data-ring", "webring");
-    tismRingScript.setAttribute("data-id", "electronenclave");
-    tismRingScript.defer = true;
-
-    tismRingWrap.appendChild(tismRingScript);
-    siteFooter.appendChild(tismRingWrap);
   });
 </script>
+
+<!-- Tism-Webring widget -->
+<script src="https://minxie.likesyou.org/js/ring-widget.js"
+        data-ring="webring" data-id="electronenclave" defer></script>
