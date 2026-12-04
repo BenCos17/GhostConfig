@@ -77,6 +77,10 @@
         margin: 0 !important;
         box-sizing: border-box;
       }
+      #tism-webring {
+        margin-top: 6px;
+        text-align: center;
+      }
     `;
     document.head.appendChild(style);
 
@@ -121,5 +125,18 @@
       </div>
     `;
     siteFooter.appendChild(wall);
+
+    // Create and append the automated Tism-Webring widget container and script
+    const tismRingWrap = document.createElement("div");
+    tismRingWrap.id = "tism-webring";
+
+    const tismRingScript = document.createElement("script");
+    tismRingScript.src = "https://minxie.likesyou.org/js/ring-widget.js";
+    tismRingScript.setAttribute("data-ring", "webring");
+    tismRingScript.setAttribute("data-id", "electronenclave");
+    tismRingScript.defer = true;
+
+    tismRingWrap.appendChild(tismRingScript);
+    siteFooter.appendChild(tismRingWrap);
   });
 </script>
